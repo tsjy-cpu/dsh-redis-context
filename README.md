@@ -33,7 +33,7 @@ Redis 访问由内置的零依赖 RESP 客户端完成（`lib/store.js`），无
 插件加载时会自动检查 `redisUrl` 是否可连接：
 
 - 本机 Redis 已在运行：直接使用。
-- 已安装 `redis-server` 但未运行：按 `redisUrl` 的端口自动启动守护进程，绑定 `127.0.0.1`，数据目录为 `$DSH_HOME/storages/redis-context`（日志 `redis.log`、持久化文件同目录）。
+- 已安装 `redis-server` 但未运行：**优先复用 redis-context MCP 原有的数据目录**（从 profile 的 MCP 配置或运行中实例读取），按 `redisUrl` 的端口自动启动守护进程并加载原有数据；找不到时才用 `$DSH_HOME/storages/redis-context`。绝不会用空目录覆盖已有记录。
 - 未安装 `redis-server`：在 Debian/Ubuntu 且以 root 运行时，自动执行 `apt-get install -y --no-install-recommends redis-server`，再启动并等待就绪。
 - 远程 Redis 地址只做连通性检查，不会在本机安装。
 

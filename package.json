@@ -1,6 +1,6 @@
 {
   "name": "dsh-redis-context",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "DeepSeek Harness 插件：在 Web 端和 dsh-go 手机 App 中原生查看与管理 redis-context 上下文记忆（dshctx:*）。",
   "type": "module",
   "main": "lib/index.js",
