@@ -1,0 +1,61 @@
+{
+  "name": "dsh-redis-context",
+  "version": "2.0.0",
+  "description": "DeepSeek Harness 插件：在 Web 端和 dsh-go 手机 App 中原生查看与管理 redis-context 上下文记忆（dshctx:*）。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "scripts",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "pnpm-workspace.yaml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "Redis 记忆", "en": "Redis memory" },
+    "icon": "storage",
+    "contributes": {
+      "panels": [
+        {
+          "id": "redis-memory",
+          "title": { "zh": "Redis 记忆", "en": "Redis memory" },
+          "icon": "storage",
+          "placement": ["session.tab", "features", "chat.panel"]
+        }
+      ],
+      "session.actions": [
+        {
+          "id": "redis-sidebar",
+          "label": { "zh": "Redis 记忆", "en": "Redis memory" },
+          "icon": "storage",
+          "effect": { "type": "open", "page": "panel:redis-memory" }
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 || >=0.3.0-rc.2"
+  }
+}

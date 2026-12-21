@@ -1,0 +1,6 @@
+# Bundle patch layer: load this package's main entry as the host half.
+# The package's dsh.client declaration makes the web app load ./client as its
+# browser half.
+- insert:
+    - id: dsh-redis-context
+      name: dsh-redis-context
