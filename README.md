@@ -11,7 +11,7 @@ DeepSeek Harness 插件：直观查看并管理 `redis-context` MCP 写入 Redis
 
 - 概览：记录总数、分区数、标签数、带 TTL 的记录数。
 - 搜索与筛选：按 key / 正文 / 标签 / 分区搜索，按分区、标签筛选，支持多种排序。
-- 记录卡片 / 宫格：dsh-go 原生面板用两列宫格卡片展示 key、分区、更新时间、重要度与 TTL（最多前 16 条，可用搜索和分区筛选缩小范围）；Web 端为卡片列表，展示标签与正文摘要。
+- 记录卡片 / 宫格：dsh-go 原生面板用三列紧凑宫格，一屏显示最多 12 条；每张卡片直接展示 key、正文摘要、标签、分区、更新时间、重要度和 TTL，顶部只保留搜索框、操作按钮和一行状态；Web 端为卡片列表，展示标签与正文摘要。
 - 详情：查看完整正文与元数据，复制正文。
 - 新建 / 编辑：分区、key、正文、标签、重要度、TTL；修改分区或 key 会移动记录并保留 createdAt。
 - 删除：带二次确认。
@@ -27,6 +27,17 @@ DeepSeek Harness 插件：直观查看并管理 `redis-context` MCP 写入 Redis
 - `dshctx:namespaces`：Set，全部 namespace
 
 Redis 访问由内置的零依赖 RESP 客户端完成（`lib/store.js`），无需安装额外 npm 依赖。
+
+## 自动安装与配置 Redis
+
+插件加载时会自动检查 `redisUrl` 是否可连接：
+
+- 本机 Redis 已在运行：直接使用。
+- 已安装 `redis-server` 但未运行：按 `redisUrl` 的端口自动启动守护进程，绑定 `127.0.0.1`，数据目录为 `$DSH_HOME/storages/redis-context`（日志 `redis.log`、持久化文件同目录）。
+- 未安装 `redis-server`：在 Debian/Ubuntu 且以 root 运行时，自动执行 `apt-get install -y --no-install-recommends redis-server`，再启动并等待就绪。
+- 远程 Redis 地址只做连通性检查，不会在本机安装。
+
+面板首次读取会等待自动准备完成；失败时在面板状态行和引擎日志中给出原因。
 
 ## 安装
 
